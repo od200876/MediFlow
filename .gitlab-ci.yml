@@ -1,0 +1,22 @@
+# Intégration continue MediFlow : compile, teste et vérifie la couverture (seuil 75 %).
+image: maven:3.9-eclipse-temurin-17
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+cache:
+  paths:
+    - .m2/repository
+
+stages:
+  - verify
+
+verify:
+  stage: verify
+  script:
+    - mvn -B verify -Pcoverage
+  artifacts:
+    when: always
+    paths:
+      - mediflow-core/target/site/jacoco/
+      - mediflow-core/target/surefire-reports/
