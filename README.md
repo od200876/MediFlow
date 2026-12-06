@@ -13,30 +13,13 @@ Architecture : MVP (variante Passive View), patrons Strategy, State et Observer,
 
 Paquetages de `mediflow-core` : `triage`, `soins`, `blocs`, `logistique`, `alertes`, `audit`, `presenter`, `persistance`.
 
-## Prérequis (identiques pour toute l'équipe)
+## Prérequis
 
 - OpenJDK 17
 - Maven 3.9 ou plus
 - Git
-- PostgreSQL (même version majeure pour tous), base `mediflow` (utilisée à partir du Sprint 1)
+- PostgreSQL (même version majeure pour tous), base `mediflow`
 
 ## Commandes utiles
 
-- Compiler et tester : `mvn -B verify`
-- Compiler, tester et vérifier la couverture (seuil 75 %) : `mvn -B verify -Pcoverage`
-- Rapport de couverture : `mediflow-core/target/site/jacoco/index.html`
-- Lancer l'interface : `mvn install -DskipTests`, puis `cd mediflow-ui` et `mvn javafx:run`
-
-## Conventions
-
-- Une branche Git par user story, par exemple `us03-calcul-ccmu`.
-- Messages de commit explicites, en français, à l'impératif (« Ajoute la stratégie CCMU »).
-- Un tag par fin de sprint : `sprint-0`, `sprint-1`, `sprint-2`, `sprint-3`.
-- Revue de code par un autre membre avant toute fusion dans la branche principale.
-- Règle d'architecture : `mediflow-core` ne dépend pas de JavaFX ; les vues n'ont aucune logique métier.
-
-## Avancement
-
-L'ordre de codage et l'état de chaque phase sont dans `docs/ORDRE_DE_CODAGE.md`.
-
-Phase 1 terminée (cœur du triage) : patients et patient X, stratégie CCMU, service de triage avec audit et alerte d'urgence vitale, Presenter de triage, dépôts en mémoire, avec 59 tests. Les autres paquetages ne contiennent pour l'instant que leur description (`package-info.java`).
+- javafx:run`
