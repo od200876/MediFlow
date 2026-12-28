@@ -1,0 +1,32 @@
+# Intégration continue MediFlow : compile, teste (y compris sur PostgreSQL) et vérifie la couverture (seuil 75 %).
+image: maven:3.9-eclipse-temurin-17
+
+services:
+  - name: postgres:16
+    alias: postgres
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  POSTGRES_DB: mediflow_test
+  POSTGRES_USER: mediflow
+  POSTGRES_PASSWORD: ci_mot_de_passe_jetable
+  MEDIFLOW_TEST_DB_URL: "jdbc:postgresql://postgres:5432/mediflow_test"
+  MEDIFLOW_DB_USER: mediflow
+  MEDIFLOW_DB_PASSWORD: ci_mot_de_passe_jetable
+
+cache:
+  paths:
+    - .m2/repository
+
+stages:
+  - verify
+
+verify:
+  stage: verify
+  script:
+    - mvn -B verify -Pcoverage
+  artifacts:
+    when: always
+    paths:
+      - mediflow-core/target/site/jacoco/
+      - mediflow-core/target/surefire-reports/
