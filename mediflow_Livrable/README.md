@@ -42,9 +42,3 @@ Les patients, constantes, allergies et le journal d'audit sont stockés dans Pos
 - `mvn -B verify` : 223 tests ; sans `MEDIFLOW_DB_PASSWORD`, les 13 tests PostgreSQL sont ignorés (210 s'exécutent).
 - `mvn -B verify -Pcoverage` : ajoute la vérification du seuil de couverture (75 %). Rapport : `mediflow-core/target/site/jacoco/index.html`.
 - Les tests PostgreSQL effacent le schéma de la base de test et refusent de tourner si son nom ne se termine pas par `_test`.
-
-## Conventions
-
-- Une branche Git par user story (`us11-preemption`), un tag par fin de sprint.
-- Revue de code par un autre membre avant toute fusion.
-- `mediflow-core` ne dépend pas de JavaFX ; les vues n'ont aucune logique métier.
