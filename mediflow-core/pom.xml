@@ -25,10 +25,46 @@
       <artifactId>mockito-core</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- Pilote JDBC : utilisé uniquement par les tests d'intégration PostgreSQL. -->
     <dependency>
-	  <groupId>org.postgresql</groupId>
-	  <artifactId>postgresql</artifactId>
-	  <scope>test</scope>
-	</dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
+
+  <build>
+    <plugins>
+      <!--
+        Migrations de la base : mvn -pl mediflow-core flyway:migrate
+        (mot de passe lu dans la variable d'environnement MEDIFLOW_DB_PASSWORD).
+        Pour la base de test : ajouter -Dmediflow.db.url=jdbc:postgresql://localhost:5432/mediflow_test
+      -->
+      <plugin>
+        <groupId>org.flywaydb</groupId>
+        <artifactId>flyway-maven-plugin</artifactId>
+        <version>${flyway.version}</version>
+        <configuration>
+          <url>${mediflow.db.url}</url>
+          <user>${mediflow.db.user}</user>
+          <password>${env.MEDIFLOW_DB_PASSWORD}</password>
+          <locations>
+            <location>filesystem:${project.basedir}/../db/migrations</location>
+          </locations>
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <version>${flyway.version}</version>
+          </dependency>
+          <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+    </plugins>
+  </build>
 </project>

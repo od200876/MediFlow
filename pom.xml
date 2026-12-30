@@ -19,11 +19,15 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
     <junit.version>5.10.2</junit.version>
-    <mockito.version>5.11.0</mockito.version>
+    <mockito.version>5.20.0</mockito.version>
     <javafx.version>21.0.2</javafx.version>
-    <jacoco.version>0.8.12</jacoco.version>
+    <jacoco.version>0.8.14</jacoco.version>
     <jacoco.minimum.line>0.75</jacoco.minimum.line>
     <postgresql.version>42.7.3</postgresql.version>
+    <flyway.version>10.11.1</flyway.version>
+    <!-- Valeurs par défaut pour Flyway ; le mot de passe vient de MEDIFLOW_DB_PASSWORD. -->
+    <mediflow.db.url>jdbc:postgresql://localhost:5432/mediflow</mediflow.db.url>
+    <mediflow.db.user>mediflow</mediflow.db.user>
   </properties>
 
   <dependencyManagement>
@@ -46,15 +50,15 @@
         <version>${javafx.version}</version>
       </dependency>
       <dependency>
+        <groupId>org.postgresql</groupId>
+        <artifactId>postgresql</artifactId>
+        <version>${postgresql.version}</version>
+      </dependency>
+      <dependency>
         <groupId>mediflow</groupId>
         <artifactId>mediflow-core</artifactId>
         <version>${project.version}</version>
       </dependency>
-      <dependency>
-  		<groupId>org.postgresql</groupId>
-  		<artifactId>postgresql</artifactId>
-  		<version>${postgresql.version}</version>
-	  </dependency>
     </dependencies>
   </dependencyManagement>
 
